@@ -42,6 +42,7 @@ async function detectMode(){
     if(r.ok && (await r.json()).app==='slidelab'){ localMode=false; return; }
   }catch(e){}
   localMode=true; // сервера нет → работаем локально
+  }
 function localRecords(){let a=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(a))throw Error('Хранилище недоступно. Открой сайт через сервер учителя.');return a}
 async function post(path,data){let r=await fetch(path,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)});let j=await r.json();if(!r.ok){let e=Error(j.error||'Ошибка сервера');e.status=r.status;throw e}return j}
 const duplicateMessage='Ты уже прошёл этот тест. Повторное прохождение недоступно. Если это ошибка или у тебя есть тёзка, обратись к учителю.';
